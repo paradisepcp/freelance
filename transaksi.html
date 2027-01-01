@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  Aplikasi    : PCP Freelance
+  File        : transaksi.html
+  Version     : 1.0.0
+  Update      : 2027-01-01
+  Spreadsheet : freelance fee data (sheet TRANSAKSI, lewat API)
+  Isi         : Form input transaksi kunjungan (Owner/Admin).
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input Transaksi - PCP Freelance</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Kepala halaman -->
+<header>
+  <div><b>PCP Freelance</b><br><span id="nama" class="kecil"></span></div>
+  <button id="keluar" class="garis">Keluar</button>
+</header>
+<!-- selesai: kepala -->
+
+<!-- Form transaksi -->
+<main>
+  <a class="tombol" href="dashboard.html">&larr; Dashboard</a>
+  <form id="form" class="panel">
+    <h2>Input transaksi</h2>
+    <label for="tanggal">Tanggal kunjungan</label>
+    <input id="tanggal" type="date" required>
+    <label for="freelance">Nama freelance</label>
+    <select id="freelance" required><option value="">Memuat...</option></select>
+    <label for="nama_po">Nama PO</label>
+    <input id="nama_po" autocomplete="off">
+    <div class="armada">
+        <div><label for="bb">BB</label><input id="bb" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+        <div><label for="bk">BK</label><input id="bk" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+        <div><label for="elf">ELF</label><input id="elf" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+        <div><label for="hiace">HIACE</label><input id="hiace" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+    </div>
+    <label for="total">Total belanja (Rp)</label>
+    <input id="total" inputmode="numeric" autocomplete="off" required>
+    <div class="fee">Perkiraan fee 2%: <b id="fee">Rp0</b></div>
+    <button id="simpan" type="submit">Simpan transaksi</button>
+    <p id="pesan" class="pesan" role="alert"></p>
+    <p id="sukses" class="sukses" role="status"></p>
+  </form>
+</main>
+<!-- selesai: form -->
+
+<!-- Script -->
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/transaksi.js"></script>
+<!-- selesai: script -->
+</body>
+</html>
+<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. -->
