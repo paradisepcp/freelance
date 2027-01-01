@@ -1,7 +1,7 @@
 /*
  * Aplikasi    : PCP Freelance
  * File        : css/style.css
- * Version     : 1.1.0
+ * Version     : 1.2.0
  * Update      : 2027-01-01
  * Spreadsheet : freelance fee data (lewat API Apps Script)
  * Isi         : Tampilan semua halaman (dibuat untuk HP lebih dulu).
@@ -58,7 +58,7 @@ th:first-child, td:first-child { text-align: left; }
 .panel { max-width: 480px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; }
 .panel h2 { margin-top: 0; }
 select { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #b9c1cc; border-radius: 8px; background: #fff; }
-.armada { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.armada { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .fee { margin: 14px 0; padding: 12px; background: #eaf2f9; border-radius: 8px; }
 .panel button { width: 100%; }
 .sukses { color: #1b7f3b; font-weight: 600; }
@@ -70,4 +70,4 @@ select { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #b9c1cc;
 .tirai div { background: #fff; padding: 20px; border-radius: 12px; max-width: 320px; text-align: center; }
 /* selesai: peringatan */
 
-/* RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. | 1.1.0 - 2027-01-01 - Tampilan form transaksi. */
+/* RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. | 1.1.0 - 2027-01-01 - Tampilan form transaksi. | 1.2.0 - 2027-01-01 - Kolom armada dua per baris. */
