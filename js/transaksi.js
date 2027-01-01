@@ -1,7 +1,7 @@
 /*
  * Aplikasi    : PCP Freelance
  * File        : js/transaksi.js
- * Version     : 1.0.0
+ * Version     : 1.1.0
  * Update      : 2027-01-01
  * Spreadsheet : freelance fee data (sheet TRANSAKSI, lewat API)
  * Isi         : Isi dropdown, hitung perkiraan fee, simpan transaksi.
@@ -55,7 +55,7 @@ if (wajibLogin(['OWNER', 'ADMIN'])) {
     if (angkaTotal() <= 0) { $('pesan').textContent = 'Total belanja harus lebih dari 0.'; return; }
     var data = { request_id: idKirim, tanggal: $('tanggal').value, freelance_id: $('freelance').value,
       nama_po: $('nama_po').value.trim(), total_belanja: angkaTotal() };
-    ['bb', 'bk', 'elf', 'hiace'].forEach(function (k) { data[k] = Number($(k).value || 0); });
+    ['bb', 'bk', 'elf_hiace', 'angkot'].forEach(function (k) { data[k] = Number($(k).value || 0); });
     var nama = $('freelance').selectedOptions[0].text;
     $('simpan').disabled = true;
     $('simpan').textContent = 'Menyimpan...';
@@ -71,4 +71,4 @@ if (wajibLogin(['OWNER', 'ADMIN'])) {
 }
 // --- selesai: mulai ---
 
-/* RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. */
+/* RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. | 1.1.0 - 2027-01-01 - Armada menjadi BB, BK, Elf/Hiace, Angkot. */
