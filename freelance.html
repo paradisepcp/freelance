@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+  Aplikasi    : PCP Freelance
+  File        : freelance.html
+  Version     : 1.0.0
+  Update      : 2027-01-01
+  Spreadsheet : freelance fee data (lewat API Apps Script)
+  Isi         : Dashboard pribadi freelance: ringkasan tanpa rincian.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Saya - PCP Freelance</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Kepala halaman -->
+<header>
+  <div><b>PCP Freelance</b><br><span id="nama" class="kecil"></span></div>
+  <button id="keluar" class="garis">Keluar</button>
+</header>
+<!-- selesai: kepala -->
+<!-- Isi dashboard -->
+<main>
+  <p id="pesan" class="pesan">Memuat...</p>
+  <section id="kartu" class="kartu-grid"></section>
+  <h2>Ringkasan bulanan</h2>
+  <div class="gulir">
+    <table>
+      <thead><tr><th>Bulan</th><th>Total belanja</th><th>Fee</th></tr></thead>
+      <tbody id="bulanan"></tbody>
+    </table>
+  </div>
+</main>
+<!-- selesai: isi -->
+<!-- Script -->
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/freelance.js"></script>
+<!-- selesai: script -->
+</body>
+</html>
+<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. -->

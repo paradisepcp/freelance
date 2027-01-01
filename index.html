@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!--
+  Aplikasi    : PCP Freelance
+  File        : index.html
+  Version     : 1.0.0
+  Update      : 2027-01-01
+  Spreadsheet : freelance fee data (lewat API Apps Script)
+  Isi         : Halaman login semua pengguna.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk - PCP Freelance</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Form login -->
+<main class="kotak-login">
+  <h1>PCP Freelance</h1>
+  <p class="redup">Paradise Center Point</p>
+  <form id="form">
+    <label for="username">Username</label>
+    <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <div id="bagianPassword" hidden>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password">
+      <label class="cek"><input type="checkbox" id="lihat"> Lihat password</label>
+    </div>
+    <button id="masuk" type="submit">Masuk</button>
+    <p id="pesan" class="pesan" role="alert"></p>
+  </form>
+</main>
+<!-- selesai: form login -->
+<!-- Script -->
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+<!-- selesai: script -->
+</body>
+</html>
+<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. -->

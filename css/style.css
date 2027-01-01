@@ -1,0 +1,61 @@
+/*
+ * Aplikasi    : PCP Freelance
+ * File        : css/style.css
+ * Version     : 1.0.0
+ * Update      : 2027-01-01
+ * Spreadsheet : freelance fee data (lewat API Apps Script)
+ * Isi         : Tampilan semua halaman (dibuat untuk HP lebih dulu).
+ */
+
+/* Dasar */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f2f4f7; color: #1d2733; }
+main { max-width: 900px; margin: 0 auto; padding: 16px; }
+h1 { margin: 0; font-size: 24px; color: #1f4e78; }
+h2 { font-size: 17px; margin: 22px 0 8px; }
+.redup { color: #66707c; margin-top: 4px; }
+.kecil { font-size: 13px; opacity: .85; }
+[hidden] { display: none !important; }
+/* selesai: dasar */
+
+/* Form dan tombol */
+label { display: block; margin: 12px 0 4px; font-weight: 600; }
+input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #b9c1cc; border-radius: 8px; }
+.cek { font-weight: 400; }
+.cek input { width: auto; }
+button { padding: 12px 18px; font-size: 16px; border: 0; border-radius: 8px; background: #1f4e78; color: #fff; cursor: pointer; }
+button:disabled { opacity: .6; }
+button.garis { background: transparent; border: 1px solid #fff; padding: 8px 14px; font-size: 14px; }
+.pesan { color: #b00020; }
+.pesan:empty { display: none; }
+/* selesai: form */
+
+/* Halaman login */
+.kotak-login { max-width: 380px; margin: 8vh auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+.kotak-login button { width: 100%; margin-top: 14px; }
+/* selesai: login */
+
+/* Kepala halaman */
+header { display: flex; justify-content: space-between; align-items: center; background: #1f4e78; color: #fff; padding: 12px 16px; }
+/* selesai: kepala */
+
+/* Kartu angka */
+.kartu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kartu { background: #fff; border-radius: 10px; padding: 14px; }
+.kartu span { display: block; font-size: 13px; color: #66707c; }
+.kartu b { font-size: 19px; }
+/* selesai: kartu */
+
+/* Tabel */
+.gulir { overflow-x: auto; background: #fff; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px; border-bottom: 1px solid #e5e8ec; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+/* selesai: tabel */
+
+/* Peringatan keluar otomatis */
+.tirai { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.tirai div { background: #fff; padding: 20px; border-radius: 12px; max-width: 320px; text-align: center; }
+/* selesai: peringatan */
+
+/* RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. */
