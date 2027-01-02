@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  Aplikasi    : PCP Freelance
+  File        : data-freelance.html
+  Version     : 1.0.0
+  Update      : 2027-01-02
+  Spreadsheet : freelance fee data (lewat API)
+  Isi         : Tambah, ubah, dan nonaktifkan freelance.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Freelance - PCP Freelance</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Kepala halaman -->
+<header>
+  <div><b>PCP Freelance</b><br><span id="nama" class="kecil"></span></div>
+  <button id="keluar" class="garis">Keluar</button>
+</header>
+<!-- selesai: kepala -->
+
+<!-- Isi halaman -->
+<main>
+<h2>Data freelance</h2>
+  <p id="pesan"></p>
+  <div class="gulir"><table><thead><tr><th>Nama</th><th>Username</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="isi"></tbody></table></div>
+  <h2 id="judul">Tambah freelance</h2>
+  <form id="form" class="panel">
+    <label for="namaf">Nama</label><input id="namaf" required autocomplete="off">
+    <label for="username">Username untuk login</label><input id="username" required autocapitalize="none" autocomplete="off">
+    <label for="status">Status</label><select id="status"><option>AKTIF</option><option>NONAKTIF</option></select>
+    <p></p>
+    <button id="simpan" type="submit">Simpan</button>
+    <p><button type="button" id="baru" class="mini">Form baru</button></p>
+  </form>
+</main>
+<!-- selesai: isi -->
+
+<!-- Script -->
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/data-freelance.js"></script>
+<!-- selesai: script -->
+</body>
+</html>
+<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-02 - Versi pertama. -->

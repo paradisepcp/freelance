@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  Aplikasi    : PCP Freelance
+  File        : pengaturan.html
+  Version     : 1.0.0
+  Update      : 2027-01-02
+  Spreadsheet : freelance fee data (lewat API)
+  Isi         : Khusus Owner: aturan aplikasi dan akun Owner/Admin.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan - PCP Freelance</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Kepala halaman -->
+<header>
+  <div><b>PCP Freelance</b><br><span id="nama" class="kecil"></span></div>
+  <button id="keluar" class="garis">Keluar</button>
+</header>
+<!-- selesai: kepala -->
+
+<!-- Isi halaman -->
+<main>
+<p id="pesan"></p>
+  <form id="formSetting" class="panel">
+    <h2>Aturan aplikasi</h2>
+    <label for="PERSEN_FEE">Persen fee (%)</label><input id="PERSEN_FEE" type="number" min="1" step="1" required>
+    <label for="KELIPATAN_BULAT">Pembulatan ke bawah per (Rp)</label><input id="KELIPATAN_BULAT" type="number" min="1" step="1" required>
+    <label for="IDLE_MENIT_ADMIN">Keluar otomatis Owner/Admin (menit)</label><input id="IDLE_MENIT_ADMIN" type="number" min="2" step="1" required>
+    <label for="SESI_HARI">Masa login freelance (hari)</label><input id="SESI_HARI" type="number" min="1" step="1" required>
+    <p></p><button type="submit">Simpan pengaturan</button>
+  </form>
+  <h2>Akun Owner/Admin</h2>
+  <div class="gulir"><table><thead><tr><th>Username</th><th>Nama</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="isi"></tbody></table></div>
+  <h2 id="judul">Tambah akun</h2>
+  <form id="formAkun" class="panel">
+    <label for="username">Username</label><input id="username" type="text" required autocapitalize="none" autocomplete="off">
+    <label for="namaa">Nama</label><input id="namaa" type="text" autocomplete="off">
+    <label for="role">Role</label><select id="role"><option>ADMIN</option><option>OWNER</option></select>
+    <label for="status">Status</label><select id="status"><option>AKTIF</option><option>NONAKTIF</option></select>
+    <label for="password">Password</label><input id="password" type="password" autocomplete="new-password" placeholder="Kosongkan jika tidak diganti">
+    <p></p><button type="submit">Simpan akun</button>
+    <p><button type="button" id="baru" class="mini">Form baru</button></p>
+  </form>
+</main>
+<!-- selesai: isi -->
+
+<!-- Script -->
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/pengaturan.js"></script>
+<!-- selesai: script -->
+</body>
+</html>
+<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-02 - Versi pertama. -->

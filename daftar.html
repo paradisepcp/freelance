@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  Aplikasi    : PCP Freelance
+  File        : daftar.html
+  Version     : 1.0.0
+  Update      : 2027-01-02
+  Spreadsheet : freelance fee data (lewat API)
+  Isi         : Daftar transaksi: edit, batal, bayar langsung, riwayat.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Transaksi - PCP Freelance</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Kepala halaman -->
+<header>
+  <div><b>PCP Freelance</b><br><span id="nama" class="kecil"></span></div>
+  <button id="keluar" class="garis">Keluar</button>
+</header>
+<!-- selesai: kepala -->
+
+<!-- Isi halaman -->
+<main>
+<h2>Daftar transaksi</h2>
+  <div class="saring">
+    <div><label for="periode">Bulan</label><input id="periode" type="month"></div>
+    <div><label for="freelance">Freelance</label><select id="freelance"></select></div>
+  </div>
+  <p id="pesan"></p>
+  <div class="gulir"><table><thead><tr><th>Tanggal</th><th>ID</th><th>Freelance</th><th>Nama PO</th><th>BB</th><th>BK</th><th>Elf/Hiace</th><th>Angkot</th><th>Belanja</th><th>Fee</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="isi"></tbody></table></div>
+  <div id="riwayat" class="riwayat"></div>
+</main>
+<!-- selesai: isi -->
+
+<!-- Script -->
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/daftar.js"></script>
+<!-- selesai: script -->
+</body>
+</html>
+<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-02 - Versi pertama. -->
