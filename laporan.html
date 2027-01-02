@@ -2,7 +2,7 @@
 <!--
   Aplikasi    : PCP Freelance
   File        : laporan.html
-  Version     : 1.0.0
+  Version     : 1.2.0
   Update      : 2027-01-02
   Spreadsheet : freelance fee data (lewat API)
   Isi         : Laporan bulanan: tampil, unduh Excel, cetak atau simpan PDF.
@@ -26,6 +26,7 @@
 <main>
 <div class="saring">
     <div><label for="periode">Bulan</label><input id="periode" type="month"></div>
+    <div><label for="tanggal">Tanggal (kosong = sebulan)</label><input id="tanggal" type="date"></div>
     <div><label for="freelance">Freelance</label><select id="freelance"></select></div>
     <button id="excel" disabled>Unduh Excel</button>
     <button id="cetak" disabled>Cetak / PDF</button>
@@ -33,10 +34,12 @@
   <h2 id="judul">Laporan</h2>
   <p id="pesan"></p>
   <section id="kartu" class="kartu-grid"></section>
-  <h2>Ringkasan per freelance</h2>
-  <div class="gulir"><table><thead><tr><th>Freelance</th><th>Fee hitung</th><th>Fee dibulatkan</th><th>Dibayar</th><th>Sisa</th><th>Status</th></tr></thead><tbody id="ringkasan"></tbody></table></div>
+  <h2 id="judulRingkasan">Ringkasan per freelance</h2>
+  <div id="kotakRingkasan" class="gulir"><table><thead><tr><th>Freelance</th><th>Fee hitung</th><th>Fee dibulatkan</th><th>Dibayar</th><th>Sisa</th><th>Status</th></tr></thead><tbody id="ringkasan"></tbody></table></div>
   <h2>Rincian transaksi</h2>
   <div class="gulir"><table><thead><tr><th>Tanggal</th><th>ID</th><th>Freelance</th><th>Nama PO</th><th>BB</th><th>BK</th><th>Elf/Hiace</th><th>Angkot</th><th>Belanja</th><th>Fee</th></tr></thead><tbody id="transaksi"></tbody></table></div>
+  <h2>Pembayaran fee (uang keluar)</h2>
+  <div class="gulir"><table><thead><tr><th>Tanggal bayar</th><th>ID</th><th>Freelance</th><th>Jenis</th><th>Untuk bulan</th><th>Nominal</th><th>Status</th></tr></thead><tbody id="pembayaran"></tbody></table></div>
 </main>
 <!-- selesai: isi -->
 
@@ -48,4 +51,4 @@
 <!-- selesai: script -->
 </body>
 </html>
-<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-02 - Versi pertama. -->
+<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-02 - Versi pertama. | 1.1.0 - 2027-01-02 - Laporan per hari. | 1.2.0 - 2027-01-02 - Tabel pembayaran fee. -->
