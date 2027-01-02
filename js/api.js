@@ -1,7 +1,7 @@
 /*
  * Aplikasi    : PCP Freelance
  * File        : js/api.js
- * Version     : 1.0.0
+ * Version     : 1.1.0
  * Update      : 2027-01-01
  * Spreadsheet : freelance fee data (lewat API Apps Script)
  * Isi         : Panggil API, simpan sesi, keluar otomatis, format angka. Hati-hati diedit.
@@ -83,9 +83,72 @@ function wajibLogin(roles) {
   document.getElementById('nama').textContent = s.nama + ' (' + s.role + ')';
   document.getElementById('keluar').onclick = keluar;
   pantauAktivitas(s.idleMenit);
+  if (s.role !== 'FREELANCE') buatMenu(s.role);
   return s;
 }
 // --- selesai: wajibLogin ---
+
+// --- Menu Owner/Admin ---
+function buatMenu(role) {
+  var menu = [['dashboard.html', 'Dashboard'], ['transaksi.html', 'Input'], ['daftar.html', 'Transaksi'],
+    ['data-freelance.html', 'Freelance'], ['laporan.html', 'Laporan']];
+  if (role === 'OWNER') menu.push(['pengaturan.html', 'Pengaturan']);
+  var nav = document.createElement('nav'), ini = location.pathname.split('/').pop();
+  menu.forEach(function (m) {
+    var l = nav.appendChild(document.createElement('a'));
+    l.href = m[0]; l.textContent = m[1];
+    if (m[0] === ini) l.className = 'dipilih';
+  });
+  document.querySelector('header').after(nav);
+}
+// --- selesai: menu ---
+
+// --- Bantuan tombol, pesan, dan ID kiriman ---
+function $(id) { return document.getElementById(id); }
+function idBaru() { return Date.now() + '-' + Math.random().toString(36).slice(2); }
+function bulanIni() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }).slice(0, 7); }
+function tombol(teks, aksi, kelas) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'mini ' + (kelas || ''); b.textContent = teks; b.onclick = aksi;
+  return b;
+}
+function tautan(teks, href) {
+  var l = document.createElement('a');
+  l.className = 'mini'; l.textContent = teks; l.href = href;
+  return l;
+}
+function kelompokTombol(daftar) {
+  var d = document.createElement('div');
+  d.className = 'aksi';
+  daftar.forEach(function (x) { d.appendChild(x); });
+  return d;
+}
+function info(teks, salah) {
+  $('pesan').textContent = teks || '';
+  $('pesan').className = salah ? 'pesan' : 'sukses';
+}
+function galat(e) { info(e.message, true); }
+// Bayar fee: ID kiriman disimpan sampai berhasil agar tidak terbayar dua kali
+var idBayar = {}, sedangKirim = false;
+function bayar(kunci, data, pertanyaan, sesudah) {
+  if (sedangKirim || !confirm(pertanyaan)) return;
+  sedangKirim = true;
+  data.request_id = idBayar[kunci] = idBayar[kunci] || idBaru();
+  info('Menyimpan...');
+  api('catatPembayaran', data).then(function (h) {
+    sedangKirim = false; delete idBayar[kunci];
+    sesudah('Pembayaran ' + h.pembayaran_id + ' tercatat: ' + rupiah(h.nominal));
+  }).catch(function (e) { sedangKirim = false; galat(e); });
+}
+// Batalkan transaksi atau pembayaran dengan alasan
+function batalkan(action, data, judul, sesudah) {
+  var alasan = prompt('Alasan membatalkan ' + judul + ':');
+  if (alasan === null) return;
+  data.alasan = alasan.trim();
+  info('Menyimpan...');
+  api(action, data).then(function () { sesudah(judul + ' dibatalkan.'); }).catch(galat);
+}
+// --- selesai: bantuan ---
 
 // --- Format tampilan ---
 function rupiah(n) { return 'Rp' + Number(n || 0).toLocaleString('id-ID', { maximumFractionDigits: 2 }); }
@@ -103,8 +166,8 @@ function buatKartu(daftar) {
     wadah.appendChild(el);
   });
 }
-function isiTabel(baris, jumlahKolom) {
-  var tb = document.getElementById('bulanan');
+function isiTabel(baris, jumlahKolom, id) {
+  var tb = document.getElementById(id || 'bulanan');
   tb.textContent = '';
   if (!baris.length) {
     var sel = tb.insertRow().insertCell();
@@ -114,9 +177,12 @@ function isiTabel(baris, jumlahKolom) {
   }
   baris.forEach(function (b) {
     var tr = tb.insertRow();
-    b.forEach(function (v) { tr.insertCell().textContent = v; });
+    b.forEach(function (v) {
+      var sel = tr.insertCell();
+      if (v instanceof Node) sel.appendChild(v); else sel.textContent = v;
+    });
   });
 }
 // --- selesai: format ---
 
-/* RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. */
+/* RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-01 - Versi pertama. | 1.1.0 - 2027-01-02 - Menu dan bantuan untuk halaman baru. */
