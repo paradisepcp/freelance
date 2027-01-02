@@ -2,7 +2,7 @@
 <!--
   Aplikasi    : PCP Freelance
   File        : daftar.html
-  Version     : 1.0.0
+  Version     : 1.1.0
   Update      : 2027-01-02
   Spreadsheet : freelance fee data (lewat API)
   Isi         : Daftar transaksi: edit, batal, bayar langsung, riwayat.
@@ -27,9 +27,12 @@
 <h2>Daftar transaksi</h2>
   <div class="saring">
     <div><label for="periode">Bulan</label><input id="periode" type="month"></div>
+    <div><label for="tanggal">Tanggal (kosong = sebulan)</label><input id="tanggal" type="date"></div>
     <div><label for="freelance">Freelance</label><select id="freelance"></select></div>
   </div>
   <p id="pesan"></p>
+  <section id="kartu" class="kartu-grid"></section>
+  <p></p>
   <div class="gulir"><table><thead><tr><th>Tanggal</th><th>ID</th><th>Freelance</th><th>Nama PO</th><th>BB</th><th>BK</th><th>Elf/Hiace</th><th>Angkot</th><th>Belanja</th><th>Fee</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="isi"></tbody></table></div>
   <div id="riwayat" class="riwayat"></div>
 </main>
@@ -42,4 +45,4 @@
 <!-- selesai: script -->
 </body>
 </html>
-<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-02 - Versi pertama. -->
+<!-- RIWAYAT VERSI (Debug Mode): 1.0.0 - 2027-01-02 - Versi pertama. | 1.1.0 - 2027-01-02 - Saring per tanggal dan total. -->
